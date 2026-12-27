@@ -1,0 +1,5 @@
+ollama
+torch
+sounddevice
+numpy
+omegaconf
