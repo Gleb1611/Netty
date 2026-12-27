@@ -22,7 +22,7 @@ def open_app(name: str) -> str:
 
 
 def search_web(query: str) -> str:
-    """Найти что-то в интернете, открыв поиск в браузере.
+    """Открыть поиск в браузере.
 
     Args:
         query: поисковый запрос
@@ -56,18 +56,17 @@ def run(name, args):
                 return f"Не получилось: {e}"
     return "Нет такого действия"
 
+
 def command(text):
-    """Выполняет команду вида !тише. Возвращает итог или None, если это не команда."""
+    """Команда вида !тише. Возвращает итог или None, если это не команда."""
     if not text.startswith("!"):
         return None
     cmd = text[1:].strip().lower()
     word, _, arg = cmd.partition(" ")
-    if cmd in ("громче", "тише"):
-        for _ in range(5):  # около 10 процентов
-            result = media(cmd)
-        return result
     if cmd in KEYS:
-        return media(cmd)
+        for _ in range(5 if cmd in ("громче", "тише") else 1):
+            result = run("media", {"command": cmd})
+        return result
     if word == "открой":
         return run("open_app", {"name": "жена" if arg == "жену" else arg})
     if word == "найди" and arg:

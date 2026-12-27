@@ -1,5 +1,10 @@
 ollama
-torch
 sounddevice
-numpy
 omegaconf
+numpy<2
+num2words
+mss
+pillow
+rvc-python
+# torch ставится отдельно:
+# pip install torch==2.1.1+cu118 torchaudio==2.1.1+cu118 --index-url https://download.pytorch.org/whl/cu118
